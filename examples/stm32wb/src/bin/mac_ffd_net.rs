@@ -16,7 +16,6 @@ use embassy_stm32_wpan::TlMbox;
 use embassy_stm32_wpan::mac::{Driver, DriverState, Runner};
 use embassy_stm32_wpan::sub::mm;
 use embassy_time::{Duration, Timer};
-use heapless::Vec;
 use static_cell::StaticCell;
 use {defmt_rtt as _, panic_probe as _};
 
@@ -106,7 +105,6 @@ async fn main(spawner: Spawner) {
     let config = embassy_net::Config::ipv6_static(StaticConfigV6 {
         address: Ipv6Cidr::new(ipv6_addr, 104),
         gateway: None,
-        dns_servers: Vec::new(),
     });
 
     let (stack, eth_runner) = embassy_net::new(driver, config, RESOURCES.init(StackResources::new()), seed);

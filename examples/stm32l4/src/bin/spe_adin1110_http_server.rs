@@ -38,7 +38,6 @@ use embedded_hal_async::i2c::I2c as I2cBus;
 use embedded_hal_bus::spi::ExclusiveDevice;
 use embedded_io::Write as bWrite;
 use embedded_io_async::Write;
-use heapless::Vec;
 use panic_probe as _;
 use static_cell::StaticCell;
 
@@ -209,7 +208,6 @@ async fn main(spawner: Spawner) {
         embassy_net::Config::ipv4_static(StaticConfigV4 {
             address: IP_ADDRESS,
             gateway: None,
-            dns_servers: Vec::new(),
         })
     };
 

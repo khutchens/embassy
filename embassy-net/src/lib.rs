@@ -114,6 +114,7 @@ pub struct StaticConfigV4 {
     /// Default gateway.
     pub gateway: Option<Ipv4Address>,
     /// DNS servers.
+    #[cfg(feature = "dns")]
     pub dns_servers: Vec<Ipv4Address, 3>,
 }
 
@@ -127,6 +128,7 @@ pub struct StaticConfigV6 {
     /// Default gateway.
     pub gateway: Option<Ipv6Address>,
     /// DNS servers.
+    #[cfg(feature = "dns")]
     pub dns_servers: Vec<Ipv6Address, 3>,
 }
 
@@ -858,6 +860,7 @@ impl Inner {
                         self.static_v4 = Some(StaticConfigV4 {
                             address: config.address,
                             gateway: config.router,
+                            #[cfg(feature = "dns")]
                             dns_servers: config.dns_servers,
                         });
                         true

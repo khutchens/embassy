@@ -52,7 +52,6 @@ async fn main(spawner: Spawner) {
     let config = embassy_net::Config::ipv6_static(StaticConfigV6 {
         address: Ipv6Cidr::new(local, 64),
         gateway: None,
-        dns_servers: Default::default(),
     });
 
     // Generate random seed
